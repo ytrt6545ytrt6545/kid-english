@@ -37,7 +37,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
 let stats=store.get("kid-stats",{}),history=store.get("kid-history",[]);
 const app=document.getElementById("app"),wrongN=document.getElementById("wrongN");
 const save=()=>{store.set("kid-stats",stats);store.set("kid-history",history);wrongN.textContent=Object.keys(stats).filter(k=>stats[k].wrong>0).length||""};
-let player=null;function speak(key){if(window.AUDIO&&AUDIO[key]){if(player)player.pause();player=new Audio(AUDIO[key]);player.play()}}
+let player=null;function speak(key){if(typeof AUDIO!=="undefined"&&AUDIO[key]){if(player)player.pause();player=new Audio(AUDIO[key]);player.play()}}
 let view="practice",rangeIdx=0,quiz=[],qi=0,score=0,misses=0,locked=false;
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>show(b.dataset.view));
 function pool(){const r=RANGES[rangeIdx];return WORDS.filter(x=>x.n>=r[1]&&x.n<=r[2])}
