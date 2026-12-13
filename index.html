@@ -44,7 +44,7 @@ function pool(){const r=RANGES[rangeIdx];return WORDS.filter(x=>x.n>=r[1]&&x.n<=
 function weighted(p,n){const bag=[];p.forEach(x=>{const w=1+(stats[x.key]?.weight||0);for(let i=0;i<w;i++)bag.push(x)});const out=[],seen=new Set();
  while(out.length<Math.min(n,p.length)&&bag.length){const x=bag.splice(Math.floor(Math.random()*bag.length),1)[0];const id=x.n;if(!seen.has(id)){seen.add(id);out.push(x)}}return out}
 function rangeBar(){return `<div class="ranges">${RANGES.map((r,i)=>`<button class="${i===rangeIdx?'on':''}" onclick="setRange(${i})">${r[0]}</button>`).join("")}</div>`}
-function setRange(i){rangeIdx=i;startRound()}
+function setRange(i){rangeIdx=i;if(view==='wordbook')show('wordbook');else startRound()}
 function show(v){view=v;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
  if(v==="practice")startRound();
  if(v==="wordbook")app.innerHTML=rangeBar()+pool().map(x=>`<div class="list"><span class="kicker">${x.n}</span><span class="w">${x.w}</span><span class="z">${x.z}</span>${stats[x.key]?.wrong?`<span class="badge">錯 ${stats[x.key].wrong}</span>`:""}<button onclick="speak('${x.key}')">🔊</button></div>`).join("");
