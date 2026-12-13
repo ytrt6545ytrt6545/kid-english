@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英文拼字練習</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#fff7e8;color:#26304a}
+header{position:sticky;top:0;background:#fff;border-bottom:2px solid #ffe1a8;padding:10px 12px;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center;z-index:5}
+header b{font-size:20px;margin-right:2px}
+button{border:2px solid #ffd28a;background:#fff;border-radius:999px;padding:9px 16px;font-size:17px;cursor:pointer;font-weight:600}
+button.on,button.primary{background:#ff9f1c;color:#fff;border-color:#ff9f1c}
+main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+.card{background:#fff;border-radius:26px;padding:28px 22px;box-shadow:0 6px 26px rgba(180,120,20,.14);min-height:calc(100dvh - 210px);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.kicker{color:#b07d2b;font-size:16px;font-weight:700}
+.mean{font-size:clamp(52px,15vw,84px);font-weight:900;margin:14px 0}
+.speak{font-size:30px;border:none;background:#fff0d6;width:72px;height:72px;border-radius:50%;margin:8px auto}
+input[type=text]{width:100%;font-size:28px;padding:14px;border:3px solid #ffd28a;border-radius:18px;text-align:center;font-weight:700;letter-spacing:.04em}
+.big{width:100%;padding:16px;font-size:22px;border-radius:18px;margin-top:14px}
+.msg{min-height:40px;font-size:20px;margin-top:14px;font-weight:700}.ok{color:#178a4c}.bad{color:#d64541}.hint{color:#b07d2b}
+.ranges{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:center;margin-bottom:14px}
+.list{background:#fff;border-radius:16px;padding:12px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;font-size:20px}
+.list .w{font-weight:800;font-size:24px}.list .z{color:#5a637e}.list button{margin-left:auto;border:none;background:#fff0d6;width:48px;height:48px;border-radius:50%;font-size:22px;padding:0}
+.badge{background:#ffe3e3;color:#d64541;border-radius:999px;padding:2px 12px;font-size:15px;font-weight:700}
+.score{font-size:64px;font-weight:900;margin:10px 0}.stars{font-size:44px;letter-spacing:.1em}
+#bar{height:8px;background:#ffe1a8;border-radius:99px;overflow:hidden;margin-bottom:14px}#bar i{display:block;height:100%;background:#ff9f1c;transition:width .25s}
+</style></head><body>
+<header><b>✏️ 英文拼字</b>
+<button data-view="practice" class="on">練習</button>
+<button data-view="wordbook">單字表</button>
+<button data-view="wrong">錯題本 <span id="wrongN"></span></button>
+</header>
+<main id="app"></main>
+<script src="audio-data.js"></script>
+<script>
+const WORDS=[["I", "我"], ["You", "你"], ["He", "他"], ["She", "她"], ["It", "它"], ["We", "我們"], ["They", "他們"], ["This", "這個"], ["That", "那個"], ["These", "這些"], ["Those", "那些"], ["Here", "這裡"], ["There", "那裡"], ["Who", "誰"], ["What", "什麼"], ["Where", "哪裡"], ["When", "何時"], ["Why", "為什麼"], ["How", "怎麼"], ["Which", "哪一個"], ["Can", "能"], ["Do", "做"], ["Say", "說"], ["Go", "去"], ["Come", "來"], ["Get", "得到"], ["Make", "製作"], ["Take", "拿"], ["See", "看到"], ["Know", "知道"], ["Think", "想"], ["Want", "想要"], ["Need", "需要"], ["Give", "給"], ["Find", "找到"], ["Tell", "告訴"], ["Ask", "問"], ["Feel", "感覺"], ["Try", "嘗試"], ["Use", "使用"], ["Work", "工作"], ["Like", "喜歡"], ["Love", "愛"], ["Call", "打電話"], ["Put", "放"], ["Become", "變成"], ["Leave", "離開"], ["Help", "幫助"], ["Play", "玩"], ["Run", "跑"], ["Eat", "吃"], ["Drink", "喝"], ["Sleep", "睡覺"], ["Read", "讀"], ["Write", "寫"], ["Speak", "說話"], ["Listen", "聽"], ["Watch", "看"], ["Wait", "等待"], ["Buy", "買"], ["Pay", "付錢"], ["Sell", "賣"], ["Open", "打開"], ["Close", "關閉"], ["Start", "開始"], ["Stop", "停止"], ["Live", "生活"], ["Die", "死亡"], ["Laugh", "笑"], ["Cry", "哭"], ["Sing", "唱歌"], ["Dance", "跳舞"], ["Win", "贏"], ["Lose", "輸"], ["Stay", "留下"], ["Move", "移動"], ["Build", "建造"], ["Break", "打破"], ["Teach", "教"], ["Learn", "學習"], ["Understand", "理解"], ["Remember", "記得"], ["Forget", "忘記"], ["Bring", "帶來"], ["Send", "發送"], ["Borrow", "借"], ["Lend", "借出"], ["Answer", "回答"], ["Call", "呼叫"], ["Meet", "遇見"], ["Show", "展示"], ["Draw", "畫"], ["Grow", "成長"], ["Choose", "選擇"], ["Drive", "駕駛"], ["Ride", "騎"], ["Fly", "飛"], ["Swim", "游泳"], ["Climb", "爬"], ["Jump", "跳"], ["Run", "跑"], ["Walk", "走"], ["Sit", "坐"], ["Stand", "站"], ["Lie", "躺"], ["Turn", "轉"], ["Talk", "談話"], ["Meet", "見面"], ["Follow", "跟隨"], ["Wait", "等"], ["Leave", "離開"], ["Arrive", "到達"], ["Visit", "訪問"], ["Hope", "希望"], ["Plan", "計劃"], ["Decide", "決定"], ["Try", "嘗試"], ["Begin", "開始"], ["End", "結束"], ["Continue", "繼續"], ["Help", "幫助"], ["Support", "支持"], ["Improve", "改善"], ["Change", "改變"]].map((x,i)=>({n:i+1,w:x[0],z:x[1],key:x[0].toLowerCase()}));
+const RANGES=[["全部",1,124],["1–31",1,31],["32–62",32,62],["63–93",63,93],["94–124",94,124]];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let stats=store.get("kid-stats",{}),history=store.get("kid-history",[]);
+const app=document.getElementById("app"),wrongN=document.getElementById("wrongN");
+const save=()=>{store.set("kid-stats",stats);store.set("kid-history",history);wrongN.textContent=Object.keys(stats).filter(k=>stats[k].wrong>0).length||""};
+let player=null;function speak(key){if(window.AUDIO&&AUDIO[key]){if(player)player.pause();player=new Audio(AUDIO[key]);player.play()}}
+let view="practice",rangeIdx=0,quiz=[],qi=0,score=0,misses=0,locked=false;
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>show(b.dataset.view));
+function pool(){const r=RANGES[rangeIdx];return WORDS.filter(x=>x.n>=r[1]&&x.n<=r[2])}
+function weighted(p,n){const bag=[];p.forEach(x=>{const w=1+(stats[x.key]?.weight||0);for(let i=0;i<w;i++)bag.push(x)});const out=[],seen=new Set();
+ while(out.length<Math.min(n,p.length)&&bag.length){const x=bag.splice(Math.floor(Math.random()*bag.length),1)[0];const id=x.n;if(!seen.has(id)){seen.add(id);out.push(x)}}return out}
+function rangeBar(){return `<div class="ranges">${RANGES.map((r,i)=>`<button class="${i===rangeIdx?'on':''}" onclick="setRange(${i})">${r[0]}</button>`).join("")}</div>`}
+function setRange(i){rangeIdx=i;startRound()}
+function show(v){view=v;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
+ if(v==="practice")startRound();
+ if(v==="wordbook")app.innerHTML=rangeBar()+pool().map(x=>`<div class="list"><span class="kicker">${x.n}</span><span class="w">${x.w}</span><span class="z">${x.z}</span>${stats[x.key]?.wrong?`<span class="badge">錯 ${stats[x.key].wrong}</span>`:""}<button onclick="speak('${x.key}')">🔊</button></div>`).join("");
+ if(v==="wrong"){const ws=[...new Map(WORDS.filter(x=>stats[x.key]?.wrong>0).map(x=>[x.key,x])).values()].sort((a,b)=>stats[b.key].weight-stats[a.key].weight);
+  app.innerHTML=ws.length?`<h2>錯題本（${ws.length} 個）</h2>`+ws.map(x=>`<div class="list"><span class="w">${x.w}</span><span class="z">${x.z}</span><span class="badge">錯 ${stats[x.key].wrong} 次</span><button onclick="speak('${x.key}')">🔊</button></div>`).join("")+`<button class="primary big" onclick="wrongRound()">複習錯題</button>`
+  :`<div class="card"><div class="mean">🎉</div><p style="font-size:22px">目前沒有錯題，很棒！</p></div>`}}
+function startRound(){view="practice";quiz=weighted(pool(),10);qi=0;score=0;ask()}
+function wrongRound(){view="practice";document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b.dataset.view==="practice"));
+ const ws=[...new Map(WORDS.filter(x=>stats[x.key]?.wrong>0).map(x=>[x.key,x])).values()];
+ quiz=weighted(ws,10);qi=0;score=0;ask()}
+function record(x,ans,ok){const s=stats[x.key]??={wrong:0,weight:0,right:0};
+ if(ok){s.right++;s.weight=Math.max(s.wrong>0?1:0,s.weight-1);if(s.weight<=1&&misses===0)s.wrong=0}
+ else{s.wrong++;s.weight+=3}
+ stats[x.key]=s;history.push({date:new Date().toISOString().slice(0,10),word:x.w,zh:x.z,yours:ans,ok});save()}
+function ask(){misses=0;locked=false;const q=quiz[qi];
+ if(!q){const stars=score>=9?"⭐⭐⭐":score>=7?"⭐⭐":score>=5?"⭐":"💪";
+  app.innerHTML=rangeBar()+`<div class="card"><div class="stars">${stars}</div><div class="score">${score} / ${quiz.length}</div>
+  <p style="font-size:22px">${score===quiz.length?"全部答對，太厲害了！":score>=7?"很棒，繼續加油！":"沒關係，錯的字之後會再出現，多練幾次就會了。"}</p>
+  <button class="primary big" onclick="startRound()">再來一輪</button></div>`;return}
+ app.innerHTML=rangeBar()+`<div id="bar"><i style="width:${qi/quiz.length*100}%"></i></div>
+ <div class="card"><div class="kicker">第 ${qi+1} / ${quiz.length} 題 · 這個中文的英文怎麼拼？</div>
+ <div class="mean">${q.z}</div>
+ <button class="speak" onclick="speak('${q.key}')" aria-label="聽發音">🔊</button>
+ <input type="text" id="ans" lang="en" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="打英文拼字">
+ <button class="primary big" id="go" onclick="check()">送出</button>
+ <div class="msg" id="msg"></div></div>`;
+ const inp=document.getElementById("ans");inp.focus();
+ inp.addEventListener("keydown",e=>{if(e.key==="Enter")check()})}
+function check(){if(locked)return;const q=quiz[qi],inp=document.getElementById("ans"),msg=document.getElementById("msg");
+ const a=inp.value.trim();if(!a){msg.innerHTML=`<span class="hint">先打打看，不會可以按 🔊 聽聲音。</span>`;return}
+ if(a.toLowerCase()===q.key){locked=true;record(q,a,true);score++;
+  msg.innerHTML=`<span class="ok">🎉 答對了！${q.w} = ${q.z}</span>`;speak(q.key);
+  setTimeout(()=>{qi++;ask()},1500)}
+ else{misses++;
+  if(misses===1){msg.innerHTML=`<span class="hint">差一點！提示：開頭是 ${q.w[0].toUpperCase()}，一共 ${q.w.length} 個字母。再試一次！</span>`;inp.select()}
+  else{locked=true;record(q,a,false);
+   msg.innerHTML=`<span class="bad">正確答案是 ${q.w}（${q.z}），已經記進錯題本，之後會再考你。</span>`;speak(q.key);
+   setTimeout(()=>{qi++;ask()},2800)}}}
+save();startRound();
+</script></body></html>
